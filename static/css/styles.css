@@ -24,3 +24,21 @@ body {
 .box h2 {
     margin-top: 0;
 }
+
+/* container for generated markdown; allow multiple blocks */
+.box-content {
+    /* keep whitespace but let HTML formatting handle paragraphs */
+    white-space: pre-wrap;
+}
+
+/* basic styling for generated markdown inside boxes */
+.box-content h3,
+.box-content h4,
+.box-content h5 {
+    margin-top: 0.5em;
+}
+.box-content ul,
+.box-content ol {
+    padding-left: 1.5rem;
+}
+

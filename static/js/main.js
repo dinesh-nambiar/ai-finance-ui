@@ -61,15 +61,15 @@ sendBtn.addEventListener('click', async () => {
             throw new Error(`HTTP ${response.status}`);
         }
 
-        const data = await response.json();
-        // expecting data to contain keys matching box ids
-        document.querySelector('#summary p').textContent = data['Conclusion'] || '';
-        document.querySelector('#stock-analysis p').textContent = data['Stock Performance'] || '';
-        document.querySelector('#revenue p').textContent = data['Revenue'] || '';
-        document.querySelector('#ebitda p').textContent = data['EBITDA Margins'] || '';
-        document.querySelector('#sector-industry p').textContent = data['Sector and Industry Insights'] || '';
-        document.querySelector('#risk-governance p').textContent = data['Risk Metrics'] || '';
-        document.querySelector('#investment-recommendations p').textContent = data['Investment Recommendations'] || '';
+        const html = await response.json();
+        // we now render markdown on the client; marked.js has been loaded
+        function render(id, md) {
+            const el = document.getElementById("Stock Insights")
+            el.innerHTML = marked.parse(md || '');
+        }
+
+        render('Stock Insights', html['html']);
+        
     } catch (err) {
         console.error(err);
         alert('Error contacting API: ' + err.message);
