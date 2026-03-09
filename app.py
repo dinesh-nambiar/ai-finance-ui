@@ -1,37 +1,14 @@
+from pydoc import html
+
 from flask import Flask, render_template, request, jsonify
-import requests, re
+import requests, re, markdown
+
 
 app = Flask(__name__)
 
-def parse_ai_response(response_text: str) -> dict:
-    """
-    Parse an AI response into a dictionary keyed by headings (#).
-    Example:
-    # Intro
-    Some text
-    # Market Trends
-    More text
-    """
-    # Split by headings starting with #
-    sections = re.split(r'(^### )', response_text, flags=re.MULTILINE)
-    sections = [s.strip() for s in sections if s.strip()]
-
-    structured = {}
-    for section in sections:
-        lines = section.split("\n", 1)
-        heading = lines[0].lstrip("#").strip()
-        content = lines[1:] if len(lines) > 1 else ""
-        _content = []
-        if heading != "":
-            for line in content:
-                line = line.replace("**", "")
-                line = line.replace("####", "\n")
-                line = line.replace("---", "")
-                line = line.strip()
-                if line != "":
-                    _content.append(line)
-            structured[heading] = "\n".join(_content)
-    return structured
+def parse_ai_response(response_text: str):
+    #Parse AzureAI respones into html
+    return markdown.markdown(response_text)
 
 
 @app.route('/')
@@ -53,9 +30,9 @@ def proxy_process():
         return jsonify({'error': str(exc)}), 502
     # assume the remote service returns JSON
     try:
-        print(f"Received response from remote service:{len(r.text)} characters")
-        structured_response = parse_ai_response(r.text)
-        return jsonify(structured_response)
+        html_response = parse_ai_response(r.text)
+        print(f"HTML response size: {len(html_response)}")
+        return jsonify({"html": html_response})
     except ValueError:
         # if not JSON just return text
         return r.text, r.status_code, {'Content-Type': 'text/plain'}

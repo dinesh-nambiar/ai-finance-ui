@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Finance Analysis UI</title>
     <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- load client‑side markdown renderer (marked.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
     <h1>Finance Analysis</h1>
@@ -17,13 +19,7 @@
     <button id="send-button">Send to API</button>
 
     <div id="results">
-        <div class="box" id="summary"><h2>Summary</h2><p></p></div>
-        <div class="box" id="stock-analysis"><h2>Stock Performance</h2><p></p></div>
-        <div class="box" id="revenue"><h2>Revenue</h2><p></p></div>
-        <div class="box" id="ebitda"><h2>EBITDA Margins</h2><p></p></div>
-        <div class="box" id="risk-governance"><h2>Risk Governance and Analyst Recommendations</h2><p></p></div>
-        <div class="box" id="investment-recommendations"><h2>Investment Recommendations</h2><p></p></div>
-        <div class="box" id="sector-industry"><h2>Sector and Industry Insights</h2><p></p></div>
+        <div class="box" id="Stock Insights"><h2>Stock Insights</h2><div class="box-content"></div></div>
     </div>
 
     <script src="/static/js/main.js"></script>
